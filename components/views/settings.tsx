@@ -6,7 +6,6 @@ import { Button, Card, PageHeader } from '../ui';
 import { useStore } from '@/lib/store';
 import { makeBackup, readBackup } from '@/lib/backup';
 import { download } from '@/lib/export';
-import { isConfigured } from '@/lib/supabase/config';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import { TABLES, type Data } from '@/lib/types';
 
@@ -50,7 +49,7 @@ function Backup() {
       }} />
       {pending && <div className="mt-3 text-sm">
         <p className="font-medium text-green-700">Fichier vérifié ✓ · {TABLES.map((t) => `${t} : ${pending[t].length}`).join(' · ')}</p>
-        <p className="my-2 text-yellow-900">{isConfigured ? 'Les éléments existants sont mis à jour, les autres ajoutés. Rien n’est effacé.' : 'Les données locales actuelles seront remplacées.'}</p>
+        <p className="my-2 text-yellow-900">Les éléments existants sont mis à jour, les autres ajoutés. Rien n’est effacé.</p>
         <Button onClick={async () => { if (!confirm('Confirmer la restauration ?')) return; try { await restore(pending); setMsg('Restauration terminée ✓'); setPending(null); } catch (err) { setMsg('Échec, aucune donnée modifiée : ' + (err as Error).message); } }}>Restaurer</Button>
       </div>}
       {msg && <p role="status" className="mt-2 text-sm">{msg}</p>}
@@ -75,10 +74,10 @@ export function Settings() {
     </Card>
     <Categories />
     <Card title="Sécurité">
-      {isConfigured ? <div className="flex flex-wrap gap-2 text-sm">
+      <div className="flex flex-wrap gap-2 text-sm">
         <Link href="/reset-password" className="rounded-lg bg-yellow-400 px-3 py-2 font-semibold">Changer le mot de passe</Link>
         <Button variant="outline" onClick={async () => { await supabaseBrowser().auth.signOut({ scope: 'global' }); location.assign('/login'); }}>Déconnecter tous les appareils</Button>
-      </div> : <p className="text-sm">Mode local : aucune authentification, les données sont lisibles par toute personne ayant accès à ce navigateur. Configurez Supabase avant d’y mettre vos vraies finances.</p>}
+      </div>
     </Card>
     <Backup />
   </>);

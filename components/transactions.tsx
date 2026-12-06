@@ -62,7 +62,7 @@ export function TransactionList({ accountId, title = 'Opérations', storageKey =
       if (fmt === 'pdf') download('my-finance-operations.pdf', await toPdf(data, report), 'application/pdf');
       else if (fmt === 'xlsx') download('my-finance-operations.xlsx', await toXlsx(data, report), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       else download('my-finance-operations.csv', toCsv(data, list), 'text/csv;charset=utf-8');
-    } catch (e) { alert('Export impossible : ' + (e as Error).message); }
+    } catch { alert('Export impossible pour le moment. Réessayez.'); }
     setBusy(false);
   }
 

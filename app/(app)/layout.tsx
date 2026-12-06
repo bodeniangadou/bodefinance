@@ -3,14 +3,26 @@ import { Shell } from '@/components/shell';
 import { isConfigured } from '@/lib/supabase/config';
 import { supabaseServer } from '@/lib/supabase/server';
 
+function AccessDenied() {
+  return <p className="p-8 text-center">Vous ne pouvez pas accéder à l’application. Vérifiez votre connexion ou contactez l’administrateur.</p>;
+}
+
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  // seconde vérification côté serveur, en plus du middleware
-  if (isConfigured) {
+  if (!isConfigured) return <AccessDenied />;
+  let authenticated = false;
+  let authorized = false;
+  try {
     const sb = await supabaseServer();
-    const { data: { user } } = await sb.auth.getUser();
-    if (!user) redirect('/login');
-    const { data: owner } = await sb.rpc('is_owner');
-    if (owner !== true) return <p className="p-8 text-center">Compte non autorisé. Voir docs/SUPABASE.md (table app_owner).</p>;
+    const { data, error } = await sb.auth.getUser();
+    if (!error && data.user) {
+      authenticated = true;
+      const { data: owner, error: ownerError } = await sb.rpc('is_owner');
+      authorized = !ownerError && owner === true;
+    }
+  } catch {
+    return <AccessDenied />;
   }
+  if (!authenticated) redirect('/login');
+  if (!authorized) return <AccessDenied />;
   return <Shell>{children}</Shell>;
 }

@@ -1,9 +1,9 @@
 # Démarrage
 
-## 1. Essayer tout de suite (sans base de données)
+## 1. Préparer l'application
     npm install
+Configurez d'abord les variables Supabase comme indiqué à la section 3, puis lancez l'application.
     npm run dev
-Ouvrez http://localhost:3000. Créez vos comptes dans **Comptes**, puis ajoutez des opérations dans **Opérations**.
 
 ## 2. Créer le projet Supabase (nouveau projet)
 1. supabase.com > **New project**.
@@ -15,6 +15,7 @@ Ouvrez http://localhost:3000. Créez vos comptes dans **Comptes**, puis ajoutez 
        insert into app_owner (user_id) select id from auth.users where email = 'VOTRE_EMAIL';
 
    Le résultat doit être « 1 row ».
+    L'application vérifie ce propriétaire dans le middleware et une seconde fois côté serveur avant d'afficher les pages privées.
 6. **Authentication > URL Configuration** : Site URL `http://localhost:3000`, Redirect URL `http://localhost:3000/auth/callback`.
 7. Facultatif : exécutez `supabase/verification.sql` ; chaque ligne doit avoir « obtenu » = « attendu ».
 
@@ -30,11 +31,9 @@ Clé **publishable / anon** uniquement, jamais la clé secrète. Puis :
     npm start -- -p 3001
 
 La page de connexion s'affiche en premier. Les catégories par défaut se créent à la première connexion.
+Les paramètres du compte sont conservés dans le profil Supabase; aucune donnée financière n'est enregistrée localement.
 
-## 4. Passer du mode local à Supabase
-Avant d'ajouter les clés : Paramètres > Télécharger une sauvegarde. Après connexion : Paramètres > Restaurer ce fichier.
-
-## 5. Déployer sur Vercel
+## 4. Déployer sur Vercel
 1. Dépôt GitHub **privé** (`.env.local` n'est pas envoyé).
 2. Vercel > Add New Project > importez le dépôt.
 3. Ajoutez les deux variables `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` avant de déployer.

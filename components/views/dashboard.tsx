@@ -35,7 +35,7 @@ export function Dashboard() {
         summary: [[label, all], ['Revenus', f.income], ['Dépenses', f.expense], ['Résultat', f.net], ['Investi dans le business', f.invested], ['Pris du business', f.taken]] };
       if (fmt === 'pdf') download(`my-finance-${now}.pdf`, await toPdf(data, report), 'application/pdf');
       else download(`my-finance-${now}.xlsx`, await toXlsx(data, report), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    } catch (e) { alert('Export impossible : ' + (e as Error).message); }
+    } catch { alert('Export impossible pour le moment. Réessayez.'); }
     setBusy(false);
   };
 

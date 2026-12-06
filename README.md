@@ -5,10 +5,10 @@
 Démarrage, Supabase, déploiement : voir [docs/DEMARRAGE.md](docs/DEMARRAGE.md).
 
     npm install
-    npm run dev        # essai rapide, mode local (sans base de données)
+    npm run dev        # nécessite les variables Supabase dans .env.local
     npm run build && npm start -- -p 3001   # version de production
 
-Sans variables d'environnement, l'application fonctionne en **mode local** (données dans le navigateur, sans mot de passe).
+Supabase est obligatoire : sans `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`, l'application refuse l'accès avec un message utilisateur. Les données financières et les préférences du compte sont stockées dans Supabase, pas dans le navigateur.
 
 ## Règles de calcul
 - Solde d'un compte = montant de départ + revenus − dépenses ± transferts
